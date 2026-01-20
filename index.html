@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İyi ki Doğdun Büşra!</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      --pastel-yellow: #fff2b3;
+      --turquoise: #8be4e0;
+      --lilac: #cbb7ff;
+      --peach: #ffd2b3;
+      --ink: #293241;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, var(--pastel-yellow), var(--peach) 45%, var(--turquoise) 100%);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 20px 60px rgba(41, 50, 65, 0.15);
+      backdrop-filter: blur(12px);
+    }
+
+    .title {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .photo-frame {
+      width: 200px;
+      height: 200px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--lilac), var(--turquoise)); 
+      position: relative;
+      box-shadow: 0 18px 40px rgba(41, 50, 65, 0.2);
+      border: 6px solid rgba(255, 255, 255, 0.8);
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      width: 90px;
+      height: 110px;
+      border-radius: 50% 50% 45% 45%;
+      background: var(--lilac);
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 18px 18px rgba(41, 50, 65, 0.12));
+      z-index: 1;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      width: 2px;
+      height: 45px;
+      background: rgba(41, 50, 65, 0.25);
+      transform: translateX(-50%);
+    }
+
+    .balloon.one { left: 8%; animation-duration: 18s; background: var(--turquoise); }
+    .balloon.two { left: 28%; animation-duration: 22s; background: var(--peach); }
+    .balloon.three { left: 55%; animation-duration: 20s; background: var(--lilac); }
+    .balloon.four { left: 78%; animation-duration: 26s; background: var(--pastel-yellow); }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.9; }
+      50% { transform: translateY(-60vh) translateX(12px) rotate(4deg); }
+      100% { transform: translateY(-120vh) translateX(-10px) rotate(-6deg); opacity: 0; }
+    }
+
+    .btn-pop {
+      background: var(--ink);
+      color: white;
+      padding: 0.9rem 2.5rem;
+      border-radius: 9999px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 16px 30px rgba(41, 50, 65, 0.25);
+      cursor: pointer;
+    }
+
+    .btn-pop:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 20px 35px rgba(41, 50, 65, 0.3);
+    }
+
+    .message {
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 12px;
+      height: 18px;
+      border-radius: 4px;
+      animation: confettiFall 3.5s ease-in forwards;
+      z-index: 50;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Müzik ikonu (isteğe bağlı görünüm) */
+    .music-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.5);
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 60;
+      font-size: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .photo-frame { width: 160px; height: 160px; }
+      .title { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center relative" onclick="playAudio()">
+
+  <!-- Arka Plan Müziği (Otomatik çalmaya ayarlı & döngüde) -->
+  <audio id="bgMusic" src="onur.mp3" loop></audio>
+
+  <div class="balloon one"></div>
+  <div class="balloon two"></div>
+  <div class="balloon three"></div>
+  <div class="balloon four"></div>
+
+  <main class="glass-panel text-center px-8 py-10 rounded-3xl max-w-xl mx-4 relative z-10">
+    <div class="photo-frame mx-auto mb-8">
+        <!-- Fotoğraf -->
+        <img src="onur.jpeg" alt="Büşra Çalışkan">
+    </div>
+    
+    <h1 class="title text-4xl md:text-5xl font-bold mb-4">İyi ki Doğdun <br/> Büşra Çalışkan!</h1>
+    <p class="text-lg md:text-xl text-slate-600 mb-8">Bugün bütün enerji sana! 🎉</p>
+    
+    <button id="cakeBtn" class="btn-pop text-lg font-semibold">Pasta nerede?</button>
+    <p id="wishMessage" class="message text-xl font-semibold mt-6 text-slate-700">Nice mutlu, birlikte gülmeli yaşlara!</p>
+  </main>
+
+  <script>
+    const colors = ["#fff2b3", "#8be4e0", "#cbb7ff", "#ffd2b3", "#ff6b6b"];
+    const button = document.getElementById("cakeBtn");
+    const message = document.getElementById("wishMessage");
+    const audio = document.getElementById("bgMusic");
+
+    // Müzik çalma fonksiyonu
+    function playAudio() {
+      // Eğer müzik zaten çalıyorsa tekrar başlatma
+      if (audio.paused) {
+        audio.play().then(() => {
+          console.log("Müzik çalıyor.");
+        }).catch(error => {
+          console.log("Otomatik oynatma engellendi, etkileşim bekleniyor.");
+        });
+      }
+    }
+
+    // Sayfa yüklendiğinde çalmayı dene
+    window.addEventListener('load', playAudio);
+
+    function launchConfetti() {
+      for (let i = 0; i < 90; i++) {
+        const confetti = document.createElement("span");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDuration = 2.5 + Math.random() * 2 + "s";
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+
+    button.addEventListener("click", (e) => {
+      e.stopPropagation(); // Body click'ini tetiklemesini engellemek için (zaten burada çalıyoruz)
+      playAudio(); // Butona basınca kesin çalması için garanti
+      message.classList.add("show");
+      launchConfetti();
+    });
+  </script>
+</body>
+</html>
